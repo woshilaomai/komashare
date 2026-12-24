@@ -1,0 +1,19 @@
+# Copy this file to wrangler.toml and fill in your own values.
+# Never commit your real wrangler.toml if it contains account-specific IDs.
+
+name = "komashare"
+main = "src/worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+# Optional: serve on your own domain instead of *.workers.dev
+# routes = [{ pattern = "files.your-domain.example.com", custom_domain = true }]
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "your-bucket-name"
+
+# Secrets are NOT set here. Set them with:
+#   npx wrangler secret put VIEWER_PASSWORD
+#   npx wrangler secret put ADMIN_PASSWORD
+#   npx wrangler secret put SESSION_SECRET
